@@ -2,7 +2,7 @@ import {main,header,el,request} from './common';
 import {icon} from './ui';
 import './styles/site.css';
 import './styles/entry.css';
-import {recovery} from './recovery';
+import {recovery,entryNote} from './recovery';
 
 const destination:Record<string,string>={
  api:'mengelola API key',chat:'melanjutkan ke chat',saldo:'melihat saldo dan transaksi',
@@ -17,7 +17,7 @@ function render(email=''){
  const purpose=Object.hasOwn(destination,hash)?destination[hash]:'mengakses dashboard';
  const title=signup?'Buat akun':'Masuk';
  document.title=title+' · Abliroute';
- main.innerHTML=`<div class="entry-art"><img class="print" src="/assets/dish.jpg" alt="" width="1254" height="1254"></div>
+ main.innerHTML=`${entryNote}
  <form class="account-form">
   <h1>${signup?'Buat <em>akun.</em>':'Selamat <em>datang.</em>'}</h1>
   <p>${signup?'Daftar':'Masuk'} untuk ${purpose}.</p>

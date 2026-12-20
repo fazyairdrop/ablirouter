@@ -32,7 +32,7 @@ export function information(root:HTMLElement,c:Config,page:keyof typeof pages){
    <div class="info-lead">
     <h1>${contact?'Hubungi <em>kami.</em>':about?'Tentang <em>Abliroute.</em>':'Keamanan <em>akun.</em>'}</h1>
     <p>${contact?'Pilih topik untuk menyiapkan pertanyaan. Kamu bisa menyalin teksnya dan mengirimkannya sendiri.':about?'Abliroute menyediakan akses ke beberapa model AI melalui chat dan satu API dengan sistem saldo token prabayar.':'Kelola akses, jaga kerahasiaan kunci, dan pahami bagaimana pesanmu diproses.'}</p>
-    ${about?'<img class="print" alt="" width="1536" height="1024" src="/assets/relay.jpg">':'<a class="inline-link" href="#status">Status layanan '+icon('arrow')+'</a>'}
+    <a class="inline-link" href="#status">Status layanan ${icon('arrow')}</a>
    </div>
    ${contact?`<div class="contact-steps">
     <label for="topic">Topik bantuan</label>

@@ -109,3 +109,35 @@
 @media(max-width:610px) and (max-height:760px){
  #sheet-actions{padding-bottom:max(10px,env(safe-area-inset-bottom))}
 }
+/* Model drawer: larger readings and controls, ink-ruled sections. */
+#model-sheet{font-size:15px}
+#model-sheet::backdrop{background:rgb(11 14 20 / 55%)}
+.sheet-bar{font-size:13px}
+.sheet-bar .plain{min-width:44px;min-height:44px}
+#sheet-title h2{font-size:28px;letter-spacing:-.04em}
+#sheet-title .sheet-id{font-size:13px}
+.sheet-body p{font-size:16px}
+#readings{border-top:2px solid var(--ink);font-size:13px}
+#readings strong{font-size:24px}
+#readings small{font-size:13px}
+.hour-head{font-size:14px}
+#hour-value{font-size:13px}
+#hour-labels{font-size:12px}
+.sheet-source a{font-size:14px}
+.quote-head label,.quote-head select{font-size:15px}
+#estimate strong{font-size:26px}
+#estimate a,.sheet-body>a{font-size:15px}
+#model-sheet .technical summary{font-size:15px;min-height:48px;align-items:center}
+.sheet-limits dl,.sheet-limits p{font-size:14px}
+#speeds>div,.speed-key,#speeds b{font-size:14px}
+#speeds .current{box-shadow:inset 3px 0 var(--accent)}
+#sheet-actions .btn,#sheet-actions button{font-size:15px;min-height:44px}
+@media(max-width:610px){
+ #model-sheet{border-radius:16px 16px 0 0}
+ #sheet-title h2{font-size:22px}
+ #sheet-title .sheet-id{font-size:12px}
+ #readings strong{font-size:19px}
+ #readings small{font-size:12px}
+ #hour-plot{height:44px}
+ #sheet-actions .btn,#sheet-actions button{padding:10px 12px}
+}

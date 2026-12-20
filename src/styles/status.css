@@ -2,7 +2,6 @@
 .service-title,.service-heading,.status-legend,.service-overview dl div,.provider-report th a{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .service-title{margin-bottom:clamp(28px,3.5vw,54px);align-items:baseline}
 .service-title h1{font-size:clamp(40px,5.6vw,76px);line-height:1.08;letter-spacing:-.06em}
-.service-title em{font:italic 450 1.07em/1 Newsreader,Georgia,serif;letter-spacing:-.05em}
 .service-columns{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,64fr);gap:6%}
 .service-columns section{border-top:1px solid var(--ink);padding-top:18px}
 .service-columns h2{font-size:clamp(22px,2.15vw,28px);letter-spacing:-.045em}
@@ -97,3 +96,21 @@
 #refresh-status{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 @media(max-width:865px){.service-columns>section+section{margin-top:16px}}
 @media(max-width:630px){.service-columns>section{padding:18px}}
+/* Status redesign: ruled title, amber for degraded, readable table. */
+.provider-report{--mid:var(--amber)}
+.service-title{border-bottom:2px solid var(--ink);padding-bottom:24px}
+.service-title h1{font-size:clamp(44px,6vw,88px)}
+.service-columns>section{border-radius:var(--surface-radius)}
+.service-columns p{font-size:15px}
+.service-columns .service-time{font-size:13px}
+.service-overview dl div{font-size:15px}
+#refresh-status{min-height:40px;font-size:14px}
+.status-legend{font-size:14px}
+.provider-report :is(th,td){font-size:15px}
+.provider-report thead th{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.provider-report th small{font-size:13px}
+.provider-report td:last-child{font-size:15px}
+.status-strip{height:26px}
+.incident strong{font-size:13px}
+@media(max-width:630px){.status-legend{font-size:13px}.provider-report .status-strip{height:22px}}
+@media(max-width:380px){.provider-report th a,.provider-report td:last-child{font-size:14px}}

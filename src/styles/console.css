@@ -141,7 +141,6 @@
 .console .welcome{margin:auto;width:min(100%,580px)}
 .console .welcome .mark{width:48px;height:42px}
 .console .welcome h2{margin:14px 0 28px}
-.console .welcome em{font:italic 450 1.09em/1 Newsreader,Georgia,serif;letter-spacing:-.04em}
 .console .suggestions{border-top:1px solid var(--line)}
 .console .suggestions button{width:100%;border:0;border-bottom:1px solid var(--line);padding:14px 2px;display:grid;grid-template-columns:76px 1fr auto;gap:14px;justify-items:start;text-align:left;border-radius:0;color:var(--ink);font-size:15px}
 .console .suggestions button:hover:not(:disabled){background:var(--active)}
@@ -276,3 +275,58 @@
  .console #sync-orders{font-size:12px;padding:8px}
 }
 
+/* Console redesign: ink-marked navigation, larger type and touch targets, token-only colours. */
+.console button,.console .btn,.console select,.console .panel,.console .sample,.console .purchase{border-radius:var(--radius)}
+#rail .navgroup small{padding:20px 12px 8px;font-size:12px}
+#rail .navgroup a{min-height:44px;padding:11px 12px;border-radius:var(--radius);font-size:15px;color:var(--dim)}
+#rail .navgroup a:hover{color:var(--ink)}
+#rail .navgroup a.active{background:var(--ink);color:var(--panel)}
+#rail .active:before{display:none}
+#rail .account span{font-size:14px}
+#rail .account p{font-size:13px}
+.console .heading{min-height:64px;border-bottom:1px solid var(--line)}
+.console .trail{font-size:15px}
+.console #section{font-size:17px;font-weight:600}
+.console .funds span{font-size:14px}
+.console .funds strong{display:inline-flex;align-items:center;min-height:40px;padding:8px 12px;background:var(--ink);border-color:var(--ink);color:var(--panel);font-size:14px}
+.console .funds:hover strong{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.console .desk-title h2,.console .welcome h2{font-size:clamp(32px,3.6vw,52px);letter-spacing:-.05em}
+.console .welcome em{font:inherit;letter-spacing:inherit}
+.console .desk-title p{font-size:16px}
+.console .totals{border-top:2px solid var(--ink)}
+.console .totals span{font-size:15px}
+.console .totals strong{font-size:clamp(28px,3vw,44px)}
+.console .account-checks{font-size:14px}
+.console #graphs .panel{border-radius:var(--surface-radius)}
+.console #graphs .switch button{min-height:36px;font-size:14px}
+.console #graphs .switch button.active{background:var(--ink);color:var(--panel)}
+.console #graphs .channel{font-size:15px}
+.console #graphs .channel b,.console #graphs .channel span{font-size:13px}
+.console #graphs .heat .level1{background:color-mix(in srgb,var(--accent) 22%,var(--panel))}
+.console #graphs .heat .level2{background:color-mix(in srgb,var(--accent) 45%,var(--panel))}
+.console #graphs .heat .level3{background:color-mix(in srgb,var(--accent) 72%,var(--panel))}
+.console #graphs .heat .level4{background:var(--accent)}
+.console .logs th{font-size:12px}
+.console .logs td{font-size:14px}
+.console .ledger .line{font-size:15px}
+.console .ledger code{font-size:14px}
+.console .invoice{font-size:15px}
+.console .bill-id code{font-size:14px}
+.console .bill-details{font-size:15px}
+.console .receipt .stack>p{font-size:15px}
+.console .chat-tools label{font-size:14px}
+.console .suggestions{border-top:2px solid var(--ink)}
+.console .suggestions button{min-height:56px;padding:16px 4px;font-size:16px}
+.console .suggestions span{font-size:12px}
+.console .turn strong{font-size:14px}
+.console .turn .turn-meta{font-size:12px}
+.console #send{border-radius:12px}
+.console #send:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.console .view-chat p{font-size:14px}
+.console .view-chat .chat-help{font-size:13px}
+.console #options form>p{font-size:14px}
+@media(max-width:640px){
+ .console .funds strong{padding:8px 10px;font-size:13px}
+ .console .totals strong,.console .totals strong.connection{font-size:20px}
+ .console .suggestions button{font-size:15px}
+}

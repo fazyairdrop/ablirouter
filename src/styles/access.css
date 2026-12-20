@@ -74,3 +74,15 @@
 }
 @media(max-width:360px){.connect-tabs{gap:4px}.connect-apps .plain{font-size:12px}.connect-links{gap:9px}.connect-tabs button.plain{padding-inline:1px}}
 
+/* Integration band (inverse): larger app choices, tabs and values. */
+.connect-copy p{font-size:18px}
+.connect-apps .plain{min-height:52px;font-size:15px;color:var(--ink)}
+.connect-apps .plain:hover:not(:disabled){border-color:var(--ink)}
+.connect-apps .plain[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--base)}
+.connect-apps .plain[aria-pressed=true] svg{color:inherit}
+.connect-links{font-size:15px}
+.connect-tabs button.plain{min-height:44px;font-size:14px}
+.connect-base,.setup-value{font-size:13px}
+.connect-base code,.setup-value code{font-size:13px}
+.integration-status{font-size:13px}
+@media(max-width:530px){.connect-tabs button.plain{font-size:13px}.connect-base code,.setup-value code{font-size:12px}}

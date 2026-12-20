@@ -80,10 +80,43 @@
 #pricing button.rate-line b{margin-top:auto;font-size:16px}
 #pricing button.rate-line b::before{content:"TOTAL";display:block;margin-bottom:4px;font:600 10px var(--mono);letter-spacing:.08em;opacity:.7}
 #pricing button.rate-line[aria-pressed=true]{background:#e4d38f;border-color:#e4d38f;color:#202c31}
-/* Separate rounded cards read as distinct choices and keep their shape in the two-column layout. */
-#pricing .rates{column-gap:10px;row-gap:10px}
-#pricing .rates>button.rate-line{border-radius:12px}
 #pricing button.rate-line[aria-pressed=true] span:nth-child(2){color:#46504d}
 #pricing button.rate-line[aria-pressed=true] i{display:none}
 @container (max-width:600px){#pricing .purchase{display:flex;flex-direction:column;padding:24px;gap:0}#pricing .summary-title{display:block}#pricing .summary-title h3{margin-top:6px}#pricing .adjust{width:100%;margin:12px 0 24px}#pricing .estimate{border:0;border-top:1px solid #516066;padding:24px 0 0}#pricing .purchase button[type=submit]{width:100%;margin:18px 0 0}#pricing .checkout-note{margin-top:20px}#pricing .rates{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:28px}#pricing .rates-title{display:block}#pricing .rates-title p{margin-top:8px}#pricing button.rate-line{min-height:140px;padding:16px}#pricing button.rate-line:nth-of-type(3){border-left:1px solid var(--line)}}
 #pricing .rates>button.rate-line{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;min-height:160px;padding:20px}#pricing .rates>button.rate-line span:first-child{font-size:21px;line-height:1.1}#pricing .rates>button.rate-line span:nth-child(2){font-size:15px;font-weight:500}#pricing .rates>button.rate-line b{margin-top:auto;font-size:16px;text-align:left}
+/* Pricing: an inverse quote panel and ruled package cards. Colours come from tokens, never literals. */
+#pricing .price-intro{border-bottom:2px solid var(--ink)}
+#pricing .price-kicker{font-size:12px}
+#pricing .price-intro :is(h1,h2){font-size:clamp(44px,6vw,88px);letter-spacing:-.055em}
+#pricing .price-intro p{font-size:17px}
+#pricing .purchase{background:var(--base);color:var(--ink);border-radius:var(--surface-radius)}
+#pricing .summary-title,#pricing .estimate{border-color:var(--line)}
+#pricing .summary-title small,#pricing .purchase small,#pricing .purchase .summary-title small{color:var(--dim);font-size:12px}
+#pricing .purchase>div.purchase-line label{font-size:15px}
+#pricing .adjust{border-color:var(--heavy);background:var(--panel)}
+#pricing .adjust button,#pricing .adjust input{color:var(--ink)}
+#pricing .adjust button:hover:not(:disabled){background:var(--sub)}
+#pricing .adjust span{color:var(--dim)}
+#pricing .estimate{color:var(--dim);font-size:15px}
+#pricing .estimate .total,#pricing .estimate strong{color:var(--ink)}
+#pricing .estimate p{color:var(--dim)}
+#pricing .estimate b{color:var(--accent)}
+#pricing .estimate p[role=alert]{color:var(--red)}
+#pricing .purchase button[type=submit]{background:var(--accent);color:var(--on-accent);min-height:52px;font-size:16px}
+#pricing .purchase button[type=submit]:hover:not(:disabled){background:var(--ink);color:var(--base)}
+#pricing .checkout-note{color:var(--dim);border-color:var(--accent);font-size:14px}
+#pricing .rates-title p{font-size:15px;color:var(--dim)}
+#pricing .rates{gap:10px}
+#pricing .rates>button.rate-line{min-height:168px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+#pricing .rates>button.rate-line:not([aria-pressed=true]):hover{border-color:var(--ink);background:var(--panel)}
+#pricing .rates>button.rate-line span:first-child{font-size:24px;letter-spacing:-.03em}
+#pricing .rates>button.rate-line span:nth-child(2){font-size:16px;font-weight:500;color:var(--ink)}
+#pricing .rates>button.rate-line b{font-size:18px}
+#pricing .rates>button.rate-line b::before{font-size:12px;letter-spacing:.08em}
+#pricing .rates>button.rate-line[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--panel);box-shadow:inset 0 4px var(--accent)}
+#pricing .rates>button.rate-line[aria-pressed=true] span:nth-child(2){color:inherit}
+@container (max-width:600px){
+ #pricing .rates>button.rate-line{min-height:136px;padding:16px}
+ #pricing .rates>button.rate-line span:first-child{font-size:20px}
+ #pricing .rates>button.rate-line span:nth-child(2){font-size:15px}
+}

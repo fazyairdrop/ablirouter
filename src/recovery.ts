@@ -1,13 +1,16 @@
-import {main,request,type Config} from './common';
+import {main,request,logo,type Config} from './common';
+import {families} from './data/catalog';
 import {icon} from './ui';
 
+// Brand panel shared by sign-in and recovery; lists the real model families.
+export const entryNote=`<aside class="entry-note inverse" aria-label="Tentang Abliroute"><span class="kicker">Abliroute</span><p>Satu saldo untuk semua model.</p><ul>${families.map(f=>`<li>${logo(f)}${f.name}</li>`).join('')}</ul></aside>`;
 export async function recovery(action:'verify'|'reset'){
  const [,token='']=location.hash.split('/');
  const verify=action==='verify';
  const heading=verify?'Verifikasi email':token?'Kata sandi baru':'Lupa kata sandi?';
  if(token)history.replaceState(null,'','login.html#'+action);
  document.title=heading+' · Abliroute';
- main.innerHTML=`<div class="entry-art"><img class="print" src="/assets/dish.jpg" alt="" width="1254" height="1254"></div>
+ main.innerHTML=`${entryNote}
   <form class="account-form"><h1>${heading}</h1><p role="status">Memeriksa layanan…</p></form>`;
  const form=main.querySelector('form')!;
  const link=verify?'dashboard.html#usage':'login.html';

@@ -29,7 +29,7 @@ export function calculator(c:Config & {signedIn?:boolean}, initial=MIN_MILLIONS,
     }).join('')}
    </div>
 
-  <form class="purchase" aria-label="Kalkulator harga token"><div class="summary-title"><small>KALKULATOR</small><h3>Hitung biaya</h3></div>
+  <form class="purchase inverse" aria-label="Kalkulator harga token"><div class="summary-title"><small>KALKULATOR</small><h3>Hitung biaya</h3></div>
    <div class="purchase-line"><label for="millions">Jumlah token</label><small>${MIN_MILLIONS}–${MAX_MILLIONS} juta</small></div>
    <div class="adjust">
     <button type="button" aria-label="Kurangi satu juta">−</button>

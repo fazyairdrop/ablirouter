@@ -30,7 +30,6 @@ export function help(root:HTMLElement,c:Config){
    <p role="status" hidden>Tidak ada jawaban yang cocok. Coba kata lain atau buka <a href="#docs">dokumentasi</a>.</p>
   </div>
   <div class="contact">
-   <img class="print" src="/assets/dish.jpg" width="300" height="300" alt="">
    <h2>Masih butuh bantuan?</h2>
    <p>Pilih topik dan siapkan pertanyaan untuk pengelola. Jangan sertakan kata sandi atau API key.</p>
    <div class="row"><a class="inline-link" href="#kontak">Kontak ${icon('arrow')}</a><a class="inline-link" href="#keamanan">Keamanan ${icon('arrow')}</a></div>

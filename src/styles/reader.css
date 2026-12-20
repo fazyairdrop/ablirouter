@@ -95,3 +95,26 @@
  .reader .endpoint code{flex:1;font-size:12px}
 }
 
+/* Docs: larger contents and reading type; current section marked in ink. */
+.reader .contents button.plain{min-height:44px;font-size:15px}
+.reader .contents button span{font-size:13px}
+.reader .contents b,.reader .byline{font-size:13px}
+.reader .contents button[aria-current]{background:var(--ink);color:var(--panel);box-shadow:none}
+.reader .contents button[aria-current] span{color:inherit}
+.reader h1{font-size:clamp(40px,5vw,68px)}
+.reader article>p{font-size:19px}
+.reader article>section:first-of-type{border-top:2px solid var(--ink)}
+.reader p,.reader dd{font-size:17px}
+.reader h2 span{font-size:14px}
+.reader code,.reader pre,.reader .method{font-size:14px}
+.reader th,.reader dd,.reader td{font-size:16px}
+.reader dt{font-size:14px}
+.reader .notice{background:var(--active);border-left-color:var(--accent);font-size:16px}
+.reader .endpoint b,.reader .choose{font-size:15px}
+.sample .codebar button{min-height:44px;font-size:14px}
+.sample p{font-size:14px}
+@container(max-width:840px){
+ .reader td,.reader th{font-size:14px}
+ .reader .sample pre{font-size:13px}
+ .reader .contents label{font-size:15px}
+}

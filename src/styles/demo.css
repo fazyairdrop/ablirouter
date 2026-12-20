@@ -72,3 +72,12 @@
  .tour-history{max-height:270px}
  .tour-chart{gap:4px}
 }
+/* Demo: readable labels at small widths. */
+.tour-head small,.demo-period output,.tour-models b,.tour-history td:not(:first-child),.tour-note{font-size:13px}
+.tour-models>div,.tour-history table{font-size:15px}
+.tour-head select{min-height:40px}
+@media(max-width:480px){
+ .tour-head small,.tour-summary small{font-size:12px}
+ .tour-models>div,.tour-history table,.tour-history th{font-size:13px}
+ .tour-models b,.tour-history td:not(:first-child){font-size:12px}
+}

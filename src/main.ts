@@ -25,7 +25,7 @@ document.addEventListener('click',event=>{
  event.preventDefault();
  window.scrollTo(0,0);
 });
-const footer=`<footer class="site-foot">
+const footer=`<footer class="site-foot inverse">
  <div class="wrap foot-grid">
   <div>
    <a class="brand" href="#home">${mark}Abliroute</a>
@@ -53,15 +53,19 @@ function home(root:HTMLElement,c:PublicConfig){
     <a class="btn" href="#models">Jelajahi model ${icon('arrow')}</a>
     <a class="btn alt" href="#demo"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="8.4"/><path d="M8 6.2v7.6l6-3.8Z" fill="currentColor" stroke="none"/></svg> Coba demo</a>
    </div>
-   <div class="rate"><a href="#harga">Mulai <b>${formatRupiah(price.totalIdr)}</b> / ${price.millions} juta token</a>${c.sandbox?'<span>Mode uji</span>':''}</div>
   </div>
-  <img class="print" src="/assets/relay.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+  <dl class="lead-facts">
+   <div><dt>Mulai dari</dt><dd><a href="#harga">${formatRupiah(price.totalIdr)}</a><small>${price.millions} juta token</small></dd></div>
+   <div><dt>Akses</dt><dd>${c.bot?'API, chat web, Telegram':'API dan chat web'}</dd></div>
+   <div><dt>Tarif token</dt><dd>Masuk dan keluar sama<small>Satu saldo untuk semua model</small></dd></div>
+   <div><dt>Pembayaran</dt><dd>${!c.checkout?'Belum dibuka':c.sandbox?'QRIS uji':'QRIS'}<small>${c.sandbox?'Mode uji · jawaban simulasi':'Saldo prabayar'}</small></dd></div>
+  </dl>
  </section>
  ${brandStrip()}
  <div class="wrap sections">
   <section id="demo" class="tour" tabindex="-1" aria-label="Demo dashboard"></section>
   <section class="bench" aria-label="Perbandingan model Abliteration"></section>
-  <section id="integrasi" class="access" tabindex="-1" aria-label="Integrasi Abliroute"></section>
+  <section id="integrasi" class="access inverse" tabindex="-1" aria-label="Integrasi Abliroute"></section>
   <section id="pricing"></section>
   <section class="faq"><div><h2>Pertanyaan umum</h2><a class="inline-link" href="#bantuan">Pusat bantuan ${icon('arrow')}</a></div><div class="answers">${questions(c,true)}</div></section>
  </div>`;

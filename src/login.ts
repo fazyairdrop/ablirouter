@@ -22,13 +22,13 @@ function render(email=''){
   <h1>${signup?'Buat <em>akun.</em>':'Selamat <em>datang.</em>'}</h1>
   <p>${signup?'Daftar':'Masuk'} untuk ${purpose}.</p>
   <label for="email">Email</label>
-  <input name="email" id="email" type="email" autocomplete="email" required placeholder="nama@email.com">
+  <input name="email" id="email" type="email" autocomplete="email" required placeholder="nama@email.com" aria-describedby="entry-error">
   <div class="between">
    <label for="password">Kata sandi</label>
    ${signup?'<small>Minimal 10 karakter</small>':'<a class="forgot" href="login.html#reset">Lupa kata sandi?</a>'}
   </div>
   <div class="password-field">
-   <input name="password" id="password" type="password" minlength="10" maxlength="128" autocomplete="${signup?'new':'current'}-password" required placeholder="${signup?'Buat kata sandi':'Masukkan kata sandi'}">
+   <input name="password" id="password" type="password" minlength="10" maxlength="128" autocomplete="${signup?'new':'current'}-password" required aria-describedby="entry-error" placeholder="${signup?'Buat kata sandi':'Masukkan kata sandi'}">
    <button class="plain" type="button" id="reveal" aria-label="Tampilkan kata sandi" aria-pressed="false" aria-controls="password">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
      <path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3L21 21"/>
@@ -77,6 +77,7 @@ function render(email=''){
    error.hidden=false;
    submit.disabled=flip.disabled=false;
    submit.innerHTML=title+' '+icon('arrow');
+   const field=signup?mail:password;field.focus();field.select();
   }
  };
 }

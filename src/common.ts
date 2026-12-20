@@ -18,16 +18,20 @@ export function toast(message:string){
  }
  clearTimeout(timer);timer=window.setTimeout(()=>t.hidden=true,5500);
 }
+// Network failures and non-JSON replies (such as a proxy error page) surface as a TypeError with a readable message.
 export async function request<T=unknown>(path:string,data?:unknown):Promise<T>{
- const res=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
- const body=await res.json();
+ let res:Response,body:{error?:{message?:string}};
+ try{
+  res=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
+  body=await res.json();
+ }catch{throw new TypeError('Koneksi terganggu. Coba lagi.')}
  if(!res.ok){
   if(res.status===401&&location.pathname==='/dashboard.html')location.replace('login.html'+location.search+location.hash);
-  throw Error(body.error.message);
+  throw Error(body.error?.message||'Permintaan belum berhasil. Coba lagi.');
  }
- return body;
+ return body as T;
 }
-window.addEventListener('unhandledrejection',e=>toast(e.reason.message||'Koneksi terganggu.'));
+window.addEventListener('unhandledrejection',e=>toast(e.reason?.message||'Koneksi terganggu.'));
 export const mark='<span class="mark" aria-hidden="true"></span>';
 export function header(nav:string,buttons:string){
  const mast=document.querySelector('header')!;

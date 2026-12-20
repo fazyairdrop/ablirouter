@@ -1,4 +1,5 @@
 import {catalog} from '../src/data/catalog.ts';
+import {run,one,all,atomic} from './store.mjs';
 
 const endpoint='https://nbgate.com/api/perf-metrics/summary';
 const valid=n=>Number.isFinite(n)&&n>=0;
@@ -52,3 +53,57 @@ export function createFeed(load=download,clock=Date.now){
  };
 }
 export const supplierMetrics=createFeed();
+
+// Supplier pricing is tracked, never applied: Abliroute sells flat token packs (src/data/pricing.ts),
+// so a changed NBgate ratio is surfaced to the admin instead of silently repricing anything.
+const pricingEndpoint='https://nbgate.com/api/pricing';
+const ratio=n=>Number.isFinite(n)&&n>0&&n<1000;
+export function normalizePricing(payload){
+ const group=payload?.group_ratio?.default;
+ if(payload?.success!==true||!Array.isArray(payload.data)||!ratio(group))throw Error('Invalid nbgate pricing');
+ const rows=new Map(payload.data.filter(r=>typeof r?.model_name==='string').map(r=>[r.model_name,r]));
+ const models={};
+ for(const id of catalog){
+  const r=rows.get(id);
+  // quota_type 0 is per-token pricing; anything else cannot be compared with token packs.
+  const token=r?.quota_type===0&&ratio(r.model_ratio)&&ratio(r.completion_ratio);
+  models[id]={listed:Boolean(r),ratio:token?r.model_ratio:null,completion:token?r.completion_ratio:null};
+ }
+ if(!Object.values(models).some(m=>m.listed))throw Error('No matching models');
+ return {group,version:typeof payload.pricing_version==='string'?payload.pricing_version.slice(0,64):null,models};
+}
+export function recordPricing(models,now){
+ atomic(()=>{
+  for(const [model,m] of Object.entries(models)){
+   const old=one('SELECT listed,ratio,completion FROM supplier_prices WHERE model=?',model);
+   if(old&&Boolean(old.listed)===m.listed&&old.ratio===m.ratio&&old.completion===m.completion)continue;
+   run(`INSERT INTO supplier_prices VALUES(?,?,?,?,?,?,?) ON CONFLICT(model) DO UPDATE SET listed=excluded.listed,ratio=excluded.ratio,
+    completion=excluded.completion,changed=excluded.changed,previous_ratio=excluded.previous_ratio,previous_completion=excluded.previous_completion`,
+    model,Number(m.listed),m.ratio,m.completion,old?now:null,old?.ratio??null,old?.completion??null);
+  }
+ });
+}
+async function downloadPricing(){
+ const res=await fetch(pricingEndpoint,{redirect:'error',signal:AbortSignal.timeout(10000),headers:{accept:'application/json'}});
+ if(!res.ok)throw Error('nbgate pricing unavailable');
+ return res.json();
+}
+export const pricingInterval=600000;
+export function createPricingSync(load=downloadPricing,clock=Date.now){
+ let checked=null,failed=false,group=null,version=null;
+ return {
+  async sync(){
+   try{
+    const update=normalizePricing(await load());
+    recordPricing(update.models,clock());
+    ({group,version}=update);checked=clock();failed=false;
+   }catch{failed=true}
+  },
+  report(){
+   return {checked,group,version,stale:failed||!checked||clock()-checked>2*pricingInterval,
+    models:all(`SELECT model,listed,ratio,completion,changed,previous_ratio AS previousRatio,previous_completion AS previousCompletion
+     FROM supplier_prices ORDER BY model`).filter(r=>catalog.includes(r.model)).map(r=>({...r,listed:Boolean(r.listed)}))};
+  }
+ };
+}
+export const supplierPricing=createPricingSync();

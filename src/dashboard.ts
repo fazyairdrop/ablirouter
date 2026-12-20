@@ -513,10 +513,32 @@ function activity(){
  (u.usage.length?table('Riwayat pemakaian',['Waktu lokal','Kanal','Model','Input','Output','Total'],u.usage.map(r=>[date(r.created),esc(r.channel),esc(r.model),num(r.input),num(r.output),num(r.input+r.output)])):
  `<section class="empty">${icon('aktivitas')}<h3>Belum ada pemakaian</h3><p>Setelah kamu memakai model, rincian token akan muncul di sini.</p><a class="btn" href="#chat">Buka chat ${icon('arrow')}</a></section>`);
 }
+interface SupplierPrice {model:string;listed:boolean;ratio:number|null;completion:number|null;changed:number|null;previousRatio:number|null;previousCompletion:number|null}
+interface SupplierPricing {checked:number|null;stale:boolean;group:number|null;version:string|null;models:SupplierPrice[]}
+const ratioText=(n:number|null)=>n==null?'—':n.toLocaleString('id-ID',{maximumSignificantDigits:4});
+function priceNote(m:SupplierPrice){
+ if(!m.listed)return '<span class="warn">Tidak tercantum di NBgate</span>';
+ if(m.ratio==null)return '<span class="warn">Bukan tarif per token</span>';
+ const notes:string[]=[];
+ if(m.changed){
+  const before=m.previousRatio==null?'':' dari '+ratioText(m.previousRatio)+(m.previousRatio?' ('+(m.ratio>m.previousRatio?'+':'')+((m.ratio/m.previousRatio-1)*100).toLocaleString('id-ID',{maximumFractionDigits:1})+'%)':'');
+  notes.push('<span class="warn">Berubah '+date(m.changed)+before+'</span>');
+ }
+ if(m.completion!==1)notes.push('<span class="warn">Token keluar ×'+ratioText(m.completion)+', Abliroute menagih sama</span>');
+ return notes.join('<br>')||'Sesuai';
+}
+// Supplier ratios are read-only signals: sell prices stay as defined in data/pricing.
+function supplierPrices(p:SupplierPricing){
+ const state=p.checked?(p.stale?'Data lama · ':'Diperiksa ')+date(p.checked):'Belum berhasil diperiksa sejak server berjalan';
+ const flagged=p.models.filter(m=>!m.listed||m.ratio==null||m.changed||m.completion!==1).length;
+ return `<section class="stack supplier-prices"><div class="between"><h3>Harga pemasok NBgate</h3><small class="${p.stale?'warn':''}">${state}</small></div>
+ <p>Rasio dari daftar harga publik NBgate${p.group!=null&&p.group!==1?' · rasio grup default '+ratioText(p.group):''}. Harga paket Abliroute tidak ikut berubah. ${flagged?`<b>${flagged} model perlu ditinjau.</b>`:'Tidak ada perubahan yang perlu ditinjau.'}</p>
+ ${p.models.length?table('Harga pemasok NBgate',['Model','Rasio model','Rasio keluar','Catatan'],p.models.map(m=>[esc(m.model),ratioText(m.ratio),ratioText(m.completion),priceNote(m)])):'<p>Belum ada data harga pemasok.</p>'}</section>`;
+}
 async function admin(){
  const root=el('body');
  root.innerHTML='<p role="status">Memuat penjualan…</p>';
- const r=await request<{users:{users:number;balance:number};sales:{count:number;gross:number};costs:{supplier:string;model:string;input:number;output:number}[];pending:{id:string;total:number}[]}>('admin').catch(()=>null);
+ const r=await request<{users:{users:number;balance:number};sales:{count:number;gross:number};costs:{supplier:string;model:string;input:number;output:number}[];pending:{id:string;total:number}[];supplierPricing:SupplierPricing}>('admin').catch(()=>null);
  if(!root.isConnected)return;
  if(!r){
   root.innerHTML='<div class="between"><p role="alert">Data penjualan belum bisa dimuat.</p><button class="alt">Coba lagi</button></div>';
@@ -526,6 +548,7 @@ async function admin(){
  root.innerHTML=`<div class="desk-title"><h2>Penjualan</h2><p>${num(r.users.balance)} token tersisa di akun pelanggan</p></div>
  <div class="totals"><div><span>Penjualan bruto</span><strong>${rp(r.sales.gross||0)}</strong></div><div><span>Pembayaran</span><strong>${num(r.sales.count)}</strong></div><div><span>Akun</span><strong>${num(r.users.users)}</strong></div></div>
  <h3>Pemakaian per penyedia</h3>${r.costs.length?table('Pemakaian per penyedia',['Penyedia','Model','Input','Output'],r.costs.map(c=>[esc(c.supplier),esc(c.model),num(c.input),num(c.output)])):'<p>Belum ada pemakaian.</p>'}
+ ${supplierPrices(r.supplierPricing)}
  <section class="ledger"><h3>Menunggu pembayaran</h3>${r.pending.map(o=>`<div class="line between"><code>${esc(o.id)}</code><b>${rp(o.total)}</b></div>`).join('')||'<p>Tidak ada tagihan tertunda.</p>'}</section>`;
 }
 void start().catch(()=>{

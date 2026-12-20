@@ -154,3 +154,30 @@ test('Data nbgate tidak valid tidak dianggap sebagai angka aktual',async()=>{
  ]}}));
  assert.equal((await feed()).end,null);
 });
+
+test('Harga nbgate dicatat sebagai pantauan tanpa mengubah harga jual',async()=>{
+ const {createPricingSync,normalizePricing}=await import('./nbgate.mjs');
+ const {catalog}=await import('../src/data/catalog.ts');
+ const [a,b]=catalog;
+ const row=(model_name,model_ratio,extra={})=>({model_name,quota_type:0,model_ratio,completion_ratio:1,...extra});
+ assert.throws(()=>normalizePricing({success:true,data:[row('unknown',1)],group_ratio:{default:1}}));
+ assert.throws(()=>normalizePricing({success:false,data:[row(a,1)],group_ratio:{default:1}}));
+ let now=1797163321000,payload={success:true,pricing_version:'v1',group_ratio:{default:1},data:[row(a,0.008),row(b,0.02,{completion_ratio:-1})]};
+ const pricing=createPricingSync(async()=>{if(!payload)throw Error();return payload},()=>now);
+ assert.equal(pricing.report().stale,true);
+ await pricing.sync();
+ let report=pricing.report();
+ assert.equal(report.stale,false);assert.equal(report.version,'v1');
+ const find=id=>pricing.report().models.find(m=>m.model===id);
+ assert.deepEqual(find(a),{model:a,listed:true,ratio:0.008,completion:1,changed:null,previousRatio:null,previousCompletion:null});
+ assert.equal(find(b).ratio,null);
+ assert.equal(find(catalog.at(-1)).listed,catalog.length===2);
+ now+=1000;payload={...payload,data:[row(a,0.01,{completion_ratio:2})]};
+ await pricing.sync();
+ assert.deepEqual(find(a),{model:a,listed:true,ratio:0.01,completion:2,changed:now,previousRatio:0.008,previousCompletion:1});
+ assert.equal(find(b).listed,false);
+ payload=null;now+=1000;
+ await pricing.sync();
+ report=pricing.report();
+ assert.equal(report.stale,true);assert.equal(find(a).ratio,0.01);
+});

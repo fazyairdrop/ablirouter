@@ -23,6 +23,7 @@ db.exec(`
  CREATE TABLE IF NOT EXISTS holds(uid INTEGER PRIMARY KEY,amount INTEGER,created INTEGER);
  CREATE TABLE IF NOT EXISTS updates(id INTEGER PRIMARY KEY);
  CREATE INDEX IF NOT EXISTS usage_by_user ON usage(uid,created);
+ CREATE TABLE IF NOT EXISTS supplier_prices(model TEXT PRIMARY KEY,listed INTEGER NOT NULL,ratio REAL,completion REAL,changed INTEGER,previous_ratio REAL,previous_completion REAL);
  CREATE TABLE IF NOT EXISTS performance_hour(hour INTEGER,model TEXT,attempts INTEGER,ok INTEGER,elapsed INTEGER,output INTEGER,PRIMARY KEY(hour,model));
 `);
 export const run=(s,...p)=>db.prepare(s).run(...p);

@@ -1,0 +1,26 @@
+{
+  "name": "abliroute-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build && npm start",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "npm start",
+    "start": "node --env-file-if-exists=.env server/app.mjs",
+    "incident": "node --env-file-if-exists=.env server/incident.mjs",
+    "test": "node --test server/test.mjs server/account.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/roboto-mono": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "nodemailer": "^10.6.8"
+  }
+}

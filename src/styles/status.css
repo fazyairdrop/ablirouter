@@ -1,0 +1,99 @@
+.service-page{max-width:1200px;margin:6px auto 28px}
+.service-title,.service-heading,.status-legend,.service-overview dl div,.provider-report th a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.service-title{margin-bottom:clamp(28px,3.5vw,54px);align-items:baseline}
+.service-title h1{font-size:clamp(40px,5.6vw,76px);line-height:1.08;letter-spacing:-.06em}
+.service-title em{font:italic 450 1.07em/1 Newsreader,Georgia,serif;letter-spacing:-.05em}
+.service-columns{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,64fr);gap:6%}
+.service-columns section{border-top:1px solid var(--ink);padding-top:18px}
+.service-columns h2{font-size:clamp(22px,2.15vw,28px);letter-spacing:-.045em}
+.service-heading{min-height:38px}
+.service-columns p{font-size:14px;line-height:1.6}
+.service-columns .service-time{font:12px/1.65 var(--mono);margin:7px 0 17px;letter-spacing:-.02em}
+.service-time.delayed{color:var(--red)}
+.service-overview section+section{margin-top:36px}
+#refresh-status{font-size:13px;padding:6px 0;border-bottom:1px solid var(--heavy);border-radius:0}
+.service-overview dl{margin:0 0 14px}
+.service-overview dl div{border-top:1px solid var(--line);padding-block:12px;font-size:14px}
+.service-overview dl div:last-child{border-bottom:1px solid var(--line)}
+.service-overview dd{margin:0;font-weight:600;text-align:right}
+#service-incidents{margin-top:14px;overflow-wrap:anywhere}
+.incident{border-top:1px solid var(--line);padding-block:15px}
+.incident strong{display:block;font:500 12px var(--mono);color:var(--green)}
+.incident.ongoing strong{color:var(--red)}
+.incident h3{margin-block:5px;font-size:17px}
+.incident p{margin-bottom:9px;white-space:pre-line}
+.incident small{display:block;font-weight:400}
+#service-incidents details{margin-top:12px}
+#service-incidents summary{font-size:14px;font-weight:500;padding:10px 0;border-top:1px solid var(--line)}
+.provider-report{--high:var(--green);--mid:var(--accent);--low:var(--red)}
+.provider-report select{font-size:13px;padding:6px 10px;background:var(--base)}
+.status-legend{justify-content:start;gap:7px 18px;flex-wrap:wrap;margin-block:16px 20px;color:var(--dim);font-size:13px}
+.provider-report .high{--tone:var(--high)}
+.provider-report .mid{--tone:var(--mid)}
+.provider-report .low{--tone:var(--low)}
+.provider-report .missing{--tone:var(--line)}
+.status-legend span{display:inline-flex;align-items:center;gap:6px}
+.status-legend span:before{content:"";background:var(--tone);width:6px;height:13px}
+.provider-report table{width:100%;border-collapse:collapse;table-layout:fixed}
+.provider-report :is(th,td){border-bottom:1px solid var(--line);text-align:left;font-size:14px;line-height:1.35;font-weight:500;padding:13px 0}
+.provider-report th a{justify-content:start;gap:11px;padding-right:12px;letter-spacing:-.01em}
+.provider-report th a span:first-child,.provider-report th img{display:grid;place-items:center;width:21px;height:21px}
+.provider-report .mi{font-size:17px;line-height:1}
+.provider-report th small{display:block;font-weight:400}
+.provider-report thead th{font-size:13px;color:var(--dim);border-color:var(--heavy);padding-block:9px}
+.provider-report thead th:first-child{width:45%}
+.provider-report tr>:last-child{text-align:right;width:14%}
+.provider-report td:last-child{font:500 14px var(--mono);letter-spacing:-.025em}
+.provider-report .status-history{font:12px var(--mono);color:var(--dim)}
+.status-strip{display:grid;grid-template-columns:repeat(24,1fr);height:22px}
+.status-strip i{cursor:pointer;border-inline:1px solid transparent;background:var(--tone);background-clip:padding-box}
+.status-strip .chosen,.status-strip i:hover{outline:1px solid var(--ink);outline-offset:1px}
+.status-strip:has(.chosen) i:not(.chosen){opacity:.45}
+.provider-report .service-key{margin:20px 0 15px;max-width:65ch}
+@media(max-width:1050px){
+ .service-columns{gap:4%;grid-template-columns:minmax(0,33fr) minmax(0,63fr)}
+ .provider-report thead th:first-child{width:47%}
+ .provider-report tr>:last-child{width:17%}
+ .provider-report th a{gap:8px}
+}
+@media(max-width:865px){
+ .service-columns{display:block}
+ .service-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;margin-bottom:35px}
+ .service-overview section+section{margin-top:0}
+ .service-overview h2{min-height:34px}
+}
+@media(max-width:630px){
+ .service-title{flex-wrap:wrap;margin-bottom:22px}
+ .service-title a{font-size:14px}
+ .service-overview{display:block;margin-bottom:26px}
+ .service-overview section+section{margin-top:26px}
+ .service-columns section{padding-top:12px}
+ .service-overview h2{min-height:0}
+ .service-columns .service-time{margin:5px 0 12px}
+ .provider-report table,.provider-report tbody{display:block}
+ .provider-report tr{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;border-bottom:1px solid var(--line);padding:14px 0}
+ .provider-report :is(td,th){border:0;padding:0}
+ .provider-report thead{display:block}
+ .provider-report thead tr{border-color:var(--heavy);padding:0}
+ .provider-report thead th:first-child,.provider-report tr>:last-child{width:auto}
+ .provider-report thead th:nth-child(2){display:none}
+ .provider-report .status-history{grid-column:1/-1;grid-row:2}
+ .provider-report th a{padding-right:0}
+ .provider-report .status-strip{height:18px}
+ .status-legend{font-size:12px;gap:6px 11px;margin-bottom:8px}
+}
+@media(max-width:380px){
+ .provider-report .service-heading{flex-wrap:wrap;gap:8px}
+ .provider-report select{padding-inline:5px}
+ .provider-report th a{font-size:13px}
+ .provider-report td:last-child{font-size:13px}
+}
+/* Status: a quieter, data-first surface. */
+.service-title h1 em{font:inherit;letter-spacing:inherit;color:var(--link)}
+.service-columns{gap:20px}
+.service-columns>section{box-sizing:border-box;min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px}
+.service-columns h2{font-size:clamp(21px,2vw,26px);letter-spacing:-.035em}
+.provider-report select{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+#refresh-status{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+@media(max-width:865px){.service-columns>section+section{margin-top:16px}}
+@media(max-width:630px){.service-columns>section{padding:18px}}

@@ -1,0 +1,45 @@
+.auth-page{
+ display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:9%;
+ align-items:center;min-height:calc(100svh - 72px);padding-block:36px;max-width:1130px
+}
+.entry-art img{width:min(100%,65vh);margin:auto}
+.back-home svg{transform:rotate(-45deg)}
+.account-form{width:min(100%,406px);margin:0 auto}
+.account-form h1{font-size:clamp(40px,4vw,51px);letter-spacing:-.062em;line-height:1.08}
+.account-form>p:first-of-type{font-size:16px;margin:10px 0 30px}
+.account-form label{font-size:14px;font-weight:500}
+.account-form input:not([type=checkbox]){padding:12px 14px;font-size:15px;margin-top:7px}
+.account-form .between{margin-top:18px}
+.account-form .forgot{font-size:13px}
+.account-form .note{margin:16px 0;font-size:14px;line-height:1.65;padding-left:14px;border-left:3px solid var(--accent)}
+.account-form .again{margin:18px 0;display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.account-form a.btn{text-decoration:none;color:var(--base)}
+.password-field{position:relative}
+.password-field #password{padding-right:52px}
+#reveal{position:absolute;top:50%;right:7px;transform:translateY(-50%);padding:7px}
+#reveal[aria-pressed=false] .slash{display:none}
+.account-form a,.account-form #switch{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.account-form #submit{width:100%;margin-top:24px;min-height:48px;gap:12px;font-size:16px}
+.account-form .alternate{margin-top:16px;text-align:center;font-size:14px}
+.account-form #switch{padding:4px 2px}
+.account-form .conditions{display:block;line-height:1.6;margin-top:16px;font-size:13px;font-weight:400}
+#entry-error{font-size:14px;color:var(--red);margin-top:14px}
+@media(max-width:920px){
+ .auth-page{gap:6%;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+}
+@media(max-width:740px){
+ .auth-page{display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - 64px);gap:22px;padding:28px 0 36px}
+ .entry-art img{width:clamp(92px,18svh,158px)}
+ .account-form>p:first-of-type{margin-bottom:20px}
+ .account-form input:not([type=checkbox]){font-size:16px}
+ .account-form h1{font-size:clamp(34px,9vw,42px)}
+}
+@media(max-width:740px) and (max-height:600px){.entry-art{display:none}}
+/* Entry shares the product's ink and brass palette. */
+.entry-art img {border-radius:20px; display:block}
+.account-form {width:min(100%,440px); padding:clamp(24px,3vw,36px); background:var(--panel); border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 50px rgba(0,0,0,.08)}
+.account-form h1 {font-size:clamp(36px,4vw,48px); line-height:1.05; letter-spacing:-.04em}
+.account-form h1 em {font:inherit; color:var(--link)}
+.account-form input:not([type=checkbox]) {background:var(--base); border-color:var(--line); border-radius:10px; min-height:48px}
+.account-form #submit {background:var(--accent); color:#1b2325; border:0; border-radius:10px; min-height:50px}
+@media (max-width:740px) {.account-form {padding:24px} .entry-art img {border-radius:12px}}

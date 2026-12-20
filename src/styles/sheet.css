@@ -1,0 +1,111 @@
+#model-sheet{
+ --gutter:clamp(22px,3vw,36px);
+ position:fixed;inset:0 0 0 auto;margin:0;
+ width:min(538px,calc(100vw - 40px));max-width:none;height:100dvh;max-height:none;
+ padding:0;overflow:hidden;border:none;border-left:1px solid var(--line);border-radius:0;
+ box-shadow:-6px 0 24px #0001;background:var(--panel);font-size:14px
+}
+#model-sheet[open]{display:flex;flex-direction:column}
+#model-sheet::backdrop{background:rgb(16 17 14 / 40%)}
+.sheet-bar,#sheet-actions,#sheet-title,.hour-head,#hour-labels,.sheet-source,.quote-head,#estimate,#speeds>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sheet-bar,#sheet-actions,#sheet-title{flex:none;padding-inline:var(--gutter)}
+.sheet-bar{height:62px;border-bottom:1px solid var(--line);gap:5px;font:12px var(--mono);color:var(--dim)}
+.sheet-bar .plain{padding:7px;color:var(--ink)}
+.sheet-bar #older{margin-left:-8px}
+#older svg,#back-model svg{transform:rotate(180deg)}
+#share-model{margin-left:auto}
+#exit-sheet{margin-right:-8px}
+#sheet-title{justify-content:flex-start;gap:16px;padding-block:26px 18px}
+.sheet-brand{display:grid;place-items:center;width:36px;height:42px;flex:none}
+.sheet-brand img{width:32px;height:32px}
+.sheet-brand .mi{font-size:25px}
+#sheet-title>div+div{min-width:0}
+#sheet-title h2{font-size:25px;line-height:1.18;letter-spacing:-.035em;margin:4px 0}
+#sheet-title .sheet-id{font:11.5px/1.5 var(--mono);text-align:left;padding:1px 0;max-width:100%;overflow-wrap:anywhere}
+.sheet-id svg{width:14px}
+.sheet-body{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--heavy) transparent;min-height:0;flex:1;padding:0 var(--gutter) 18px}
+.sheet-body p{font-size:14px;line-height:1.6;margin:0 0 20px}
+#readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding:20px 0;color:var(--dim);font-size:13px}
+#readings div+div{border-left:1px solid var(--line);padding-left:18px}
+#readings strong{display:block;color:var(--ink);font:500 19px/1.3 var(--mono);letter-spacing:-.05em;margin-top:4px;white-space:nowrap}
+#readings small{font-size:12px;letter-spacing:0}
+.hour-head{margin:17px 0 10px;font-size:13px}
+#hour-value{color:var(--dim);font-size:12px}
+#hour-plot{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;height:64px;cursor:crosshair;touch-action:pan-y}
+#hour-plot svg{width:100%;height:100%;opacity:.82}
+#hour-plot:has(.hovered) svg:not(.hovered){opacity:.42}
+#hour-plot svg.hovered{opacity:1}
+#hour-labels{font:10px var(--mono);color:var(--dim);margin-top:5px}
+.sheet-source{margin:9px 0 16px}
+.sheet-source{flex-wrap:wrap;gap:6px}
+.sheet-source small{font-weight:400}
+.sheet-source a{font-size:12px;font-weight:500}
+.sheet-source a svg{width:14px}
+.quote-head{border-top:1px solid var(--line);padding-top:14px}
+.quote-head label{font-size:14px;font-weight:600}
+.quote-head select{padding:6px 10px;font-size:13px;background:var(--base);border-color:var(--line)}
+#estimate{padding:7px 0 14px}
+#estimate strong{font-size:21px;letter-spacing:-.03em}
+#estimate small{display:block;font-weight:400}
+#estimate a,.sheet-body>a{color:var(--link);font-size:13px;font-weight:500}
+#model-sheet .technical{border-top:1px solid var(--line);border-bottom:none;padding:0}
+#model-sheet .technical summary{display:flex;justify-content:space-between;font-size:13px;font-weight:500;color:var(--dim);padding:13px 0;list-style:none}
+#model-sheet .technical summary:after{content:'+';font:16px var(--mono)}
+#model-sheet .technical[open] summary:after{content:'−'}
+#model-sheet .sheet-limits summary{color:var(--ink);font-size:14px}
+.sheet-limits dl{margin:0 0 12px;font-size:13px}
+.sheet-limits dl div{display:grid;grid-template-columns:30% minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding-block:8px}
+.sheet-limits dt{color:var(--dim)}
+.sheet-limits dd{margin:0}
+.sheet-limits p{font-size:13px}
+#estimate>small{max-width:42%;text-align:right}
+#speeds>div{font-size:12px;padding:7px 0;border-top:1px solid var(--line)}
+#speeds .current{background:var(--active);box-shadow:inset 3px 0 var(--accent);padding-left:8px}
+.speed-key{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}
+#speeds b{white-space:nowrap;font:12px var(--mono)}
+#sheet-actions{border-top:1px solid var(--line);padding-block:14px}
+#sheet-actions small{margin-right:auto}
+#sheet-actions .btn,#sheet-actions button{font-size:13px;padding:10px 14px}
+#back-model{font-size:13px;margin:2px 0 12px -6px}
+.sheet-path{font:12px var(--mono);margin-bottom:12px}
+.sheet-path b{color:var(--green)}
+.sheet-body .sample{margin-bottom:14px}
+.sheet-body .sample pre{max-height:none;white-space:pre;overflow:auto;font-size:12px}
+.sheet-body .codebar{gap:0;padding-inline:5px}
+@media(max-width:610px){
+ #model-sheet{--gutter:17px;inset:auto 0 0;margin:0 auto;width:100%;height:94dvh;border-radius:8px 8px 0 0}
+ .sheet-bar{height:44px}
+ #sheet-title{padding-top:14px;gap:10px}
+ #sheet-title h2{font-size:19px}
+ #sheet-title .sheet-id{font-size:10.5px}
+ .sheet-brand{width:26px;height:40px}
+ .sheet-brand img{width:26px;height:26px}
+ #readings strong{font-size:16px}
+ #readings div+div{padding-left:9px}
+ #readings small{font-size:10px}
+ #sheet-actions{gap:6px;padding-bottom:max(13px,env(safe-area-inset-bottom))}
+ #sheet-actions .btn,#sheet-actions button{padding:9px 10px}
+ #hour-plot{height:38px}
+ .sheet-body .codebar button{padding-inline:6px}
+}
+@media(max-height:450px){#model-sheet{height:98dvh;overflow:auto}.sheet-body{flex:none;overflow:visible}#sheet-actions{position:sticky;bottom:0;background:var(--panel)}}
+@media(prefers-reduced-motion:no-preference){
+ #model-sheet[open]{animation:arrive .18s ease-out}
+ @keyframes arrive{from{opacity:.4;transform:translateX(18px)}}
+ @media(max-width:610px){@keyframes arrive{from{opacity:.4;transform:translateY(24px)}}}
+}
+@media(max-height:760px){
+ .sheet-bar{height:42px}
+ #sheet-title{padding-block:12px 6px}
+ .sheet-body p{margin-bottom:10px}
+ #readings{padding-block:10px}
+ .hour-head{margin:10px 0 7px}
+ #hour-plot{height:30px}
+ .sheet-source{margin:6px 0 10px}
+ .quote-head{padding-top:10px}
+ #estimate{padding:4px 0 9px}
+ #sheet-actions{padding-block:10px}
+}
+@media(max-width:610px) and (max-height:760px){
+ #sheet-actions{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}

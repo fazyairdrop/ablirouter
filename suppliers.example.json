@@ -1,0 +1,16 @@
+[
+  {
+    "name": "NBGate",
+    "base": "https://ganti-domain-supplier.invalid/v1",
+    "keyEnv": "NBGATE_KEY",
+    "models": {
+      "deepseek-v4-flash": "deepseek-v4-flash"
+    }
+  },
+  {
+    "name": "Supplier 2",
+    "base": "https://supplier-2.invalid/v1",
+    "keyEnv": "SUPPLIER_2_KEY",
+    "models": {}
+  }
+]

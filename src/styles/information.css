@@ -1,0 +1,24 @@
+.info-view{max-width:1120px;margin-inline:auto}
+.info-view nav{display:flex;gap:clamp(14px,2.4vw,32px);border-bottom:1px solid var(--line);color:var(--dim);font-size:14px}
+.info-view nav a{padding-bottom:13px}
+.info-view [aria-current]{font-weight:600;color:var(--ink);box-shadow:0 2px var(--accent)}
+.info-grid{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,51fr);gap:10%;padding-block:clamp(28px,5vw,70px)}
+.info-lead h1{font-size:clamp(42px,4.9vw,70px);letter-spacing:-.06em;line-height:1.05}
+.public .info-lead h1 em{display:block;font:italic 450 1.08em Newsreader,Georgia,serif;letter-spacing:-.045em;margin-top:6px}
+.info-view p{line-height:1.7;margin:12px 0 20px;font-size:16px}
+.info-lead img{margin:36px auto 0}
+.info-list section{padding:26px 0;border-bottom:1px solid var(--line)}
+.info-list section:first-child{padding-top:0}
+.info-list h2,.contact-steps h2{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.04em}
+.contact-steps label{display:block;font-weight:500;margin-bottom:8px}
+.contact-steps select,.contact-steps textarea{width:100%;font-size:16px}
+.contact-steps textarea{background:var(--sub);border-color:var(--line);margin-bottom:14px}
+.contact-steps h2{border-top:1px solid var(--line);padding-top:26px;margin:32px 0 16px}
+.contact-steps .inline-link{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .info-grid{display:block}
+ .info-lead{margin-bottom:34px}
+ .info-lead img{width:min(90%,290px);margin-top:22px}
+ .public .info-lead h1 em{display:inline}
+ .info-view nav{font-size:13px}
+}

@@ -74,7 +74,12 @@ async function start(){
   <div id="pane"></div>
  </section>`;
  initThemeToggle(()=>{});
- el('logout').onclick=async()=>{await request('logout',{});sessionStorage.removeItem('abliroute-draft');location.replace('/')};
+ const logout=el('logout') as HTMLButtonElement;
+ logout.onclick=async()=>{
+  logout.disabled=true;
+  try{await request('logout',{});sessionStorage.removeItem('abliroute-draft');location.replace('/')}
+  finally{logout.disabled=false}
+ };
  const mobile=matchMedia('(max-width: 800px)');
  const close=()=>{setDrawer(false);el('mobile').focus()};
  mobile.onchange=()=>setDrawer(false);
@@ -468,7 +473,7 @@ function keys(){
  <p>Kunci berlaku satu tahun. Simpan di server aplikasi. Semua permintaan memakai saldo akun ini.</p>
  <div id="secret" role="status"></div>
  <div class="ledger">
- ${u.keys.map(k=>`<div class="line between"><code>${esc(k.label)}…</code><span>Berlaku hingga ${date(k.expires)}</span><button class="alt revoke" data-label="${esc(k.label)}">Cabut</button></div>`).join('')||'<p>Belum ada API key aktif.</p>'}</div>
+ ${u.keys.map(k=>`<div class="line between"><code>${esc(k.label)}…</code><span>Berlaku hingga ${date(k.expires)}</span><button class="alt revoke" data-label="${esc(k.label)}" aria-label="Cabut kunci ${esc(k.label)}…">Cabut</button></div>`).join('')||'<p>Belum ada API key aktif.</p>'}</div>
  <section class="stack"><div class="between"><h3>Uji integrasi</h3><a href="#docs">Dokumentasi ${icon('arrow')}</a></div>
  <p>Gunakan variabel <code>ABLIROUTE_KEY</code>. Temukan ID model di <a href="#models">katalog</a>.</p>${snippet(u.models.includes(model)?model:u.models[0]||'MODEL_ID')}</section>`;
  const create=el('create') as HTMLButtonElement;
@@ -492,28 +497,61 @@ function keys(){
   }finally{create.disabled=u.keys.length>=10||Boolean(main.querySelector('#secret:not(:empty)'))}
  };
  el('body').querySelectorAll<HTMLButtonElement>('.revoke').forEach(b=>b.onclick=async()=>{
-  if(confirm('Cabut akses kunci ini?')){await request('key',{remove:b.dataset.label});await refresh();render()}
+  if(!confirm('Cabut akses kunci ini?'))return;
+  b.disabled=true;b.textContent='Mencabut…';
+  try{await request('key',{remove:b.dataset.label})}
+  catch(err){b.disabled=false;b.textContent='Cabut';return toast((err as Error).message)}
+  await refresh();
+  if(current()==='api')render();
  });
 }
-function table(heads:string[],rows:string[][]){
- return `<div class="logs" tabindex="0"><table><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(value=>`<td>${value}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function table(label:string,heads:string[],rows:string[][]){
+ return `<div class="logs" tabindex="0" role="region" aria-label="${label}"><table><thead><tr>${heads.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(value=>`<td>${value}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 function activity(){
  el('body').innerHTML=`<div class="desk-title"><h2>Riwayat pemakaian</h2><p>Hingga 40 permintaan terakhir dari semua kanal. Waktu mengikuti perangkatmu.</p></div>`+
- (u.usage.length?table(['Waktu lokal','Kanal','Model','Input','Output','Total'],u.usage.map(r=>[date(r.created),esc(r.channel),esc(r.model),num(r.input),num(r.output),num(r.input+r.output)])):
+ (u.usage.length?table('Riwayat pemakaian',['Waktu lokal','Kanal','Model','Input','Output','Total'],u.usage.map(r=>[date(r.created),esc(r.channel),esc(r.model),num(r.input),num(r.output),num(r.input+r.output)])):
  `<section class="empty">${icon('aktivitas')}<h3>Belum ada pemakaian</h3><p>Setelah kamu memakai model, rincian token akan muncul di sini.</p><a class="btn" href="#chat">Buka chat ${icon('arrow')}</a></section>`);
+}
+interface SupplierPrice {model:string;listed:boolean;ratio:number|null;completion:number|null;changed:number|null;previousRatio:number|null;previousCompletion:number|null}
+interface SupplierPricing {checked:number|null;stale:boolean;group:number|null;version:string|null;models:SupplierPrice[]}
+const ratioText=(n:number|null)=>n==null?'—':n.toLocaleString('id-ID',{maximumSignificantDigits:4});
+function priceNote(m:SupplierPrice){
+ if(!m.listed)return '<span class="warn">Tidak tercantum di NBgate</span>';
+ if(m.ratio==null)return '<span class="warn">Bukan tarif per token</span>';
+ const notes:string[]=[];
+ if(m.changed){
+  const before=m.previousRatio==null?'':' dari '+ratioText(m.previousRatio)+(m.previousRatio?' ('+(m.ratio>m.previousRatio?'+':'')+((m.ratio/m.previousRatio-1)*100).toLocaleString('id-ID',{maximumFractionDigits:1})+'%)':'');
+  notes.push('<span class="warn">Berubah '+date(m.changed)+before+'</span>');
+ }
+ if(m.completion!==1)notes.push('<span class="warn">Token keluar ×'+ratioText(m.completion)+', Abliroute menagih sama</span>');
+ return notes.join('<br>')||'Sesuai';
+}
+// Supplier ratios are read-only signals: sell prices stay as defined in data/pricing.
+function supplierPrices(p:SupplierPricing){
+ const state=p.checked?(p.stale?'Data lama · ':'Diperiksa ')+date(p.checked):'Belum berhasil diperiksa sejak server berjalan';
+ const flagged=p.models.filter(m=>!m.listed||m.ratio==null||m.changed||m.completion!==1).length;
+ return `<section class="stack supplier-prices"><div class="between"><h3>Harga pemasok NBgate</h3><small class="${p.stale?'warn':''}">${state}</small></div>
+ <p>Rasio dari daftar harga publik NBgate${p.group!=null&&p.group!==1?' · rasio grup default '+ratioText(p.group):''}. Harga paket Abliroute tidak ikut berubah. ${flagged?`<b>${flagged} model perlu ditinjau.</b>`:'Tidak ada perubahan yang perlu ditinjau.'}</p>
+ ${p.models.length?table('Harga pemasok NBgate',['Model','Rasio model','Rasio keluar','Catatan'],p.models.map(m=>[esc(m.model),ratioText(m.ratio),ratioText(m.completion),priceNote(m)])):'<p>Belum ada data harga pemasok.</p>'}</section>`;
 }
 async function admin(){
  const root=el('body');
  root.innerHTML='<p role="status">Memuat penjualan…</p>';
- const r=await request<{users:{users:number;balance:number};sales:{count:number;gross:number};costs:{supplier:string;model:string;input:number;output:number}[];pending:{id:string;total:number}[]}>('admin');
+ const r=await request<{users:{users:number;balance:number};sales:{count:number;gross:number};costs:{supplier:string;model:string;input:number;output:number}[];pending:{id:string;total:number}[];supplierPricing:SupplierPricing}>('admin').catch(()=>null);
  if(!root.isConnected)return;
+ if(!r){
+  root.innerHTML='<div class="between"><p role="alert">Data penjualan belum bisa dimuat.</p><button class="alt">Coba lagi</button></div>';
+  root.querySelector('button')!.onclick=()=>void admin();
+  return;
+ }
  root.innerHTML=`<div class="desk-title"><h2>Penjualan</h2><p>${num(r.users.balance)} token tersisa di akun pelanggan</p></div>
  <div class="totals"><div><span>Penjualan bruto</span><strong>${rp(r.sales.gross||0)}</strong></div><div><span>Pembayaran</span><strong>${num(r.sales.count)}</strong></div><div><span>Akun</span><strong>${num(r.users.users)}</strong></div></div>
- <h3>Pemakaian per penyedia</h3>${r.costs.length?table(['Penyedia','Model','Input','Output'],r.costs.map(c=>[esc(c.supplier),esc(c.model),num(c.input),num(c.output)])):'<p>Belum ada pemakaian.</p>'}
+ <h3>Pemakaian per penyedia</h3>${r.costs.length?table('Pemakaian per penyedia',['Penyedia','Model','Input','Output'],r.costs.map(c=>[esc(c.supplier),esc(c.model),num(c.input),num(c.output)])):'<p>Belum ada pemakaian.</p>'}
+ ${supplierPrices(r.supplierPricing)}
  <section class="ledger"><h3>Menunggu pembayaran</h3>${r.pending.map(o=>`<div class="line between"><code>${esc(o.id)}</code><b>${rp(o.total)}</b></div>`).join('')||'<p>Tidak ada tagihan tertunda.</p>'}</section>`;
 }
 void start().catch(()=>{
- main.innerHTML='<div class="empty"><h2>Dashboard belum bisa dibuka</h2><p>Periksa koneksi, lalu coba lagi.</p><button class="btn" id="retry">Muat ulang</button></div>';
+ main.innerHTML='<div class="empty" role="alert"><h2>Dashboard belum bisa dibuka</h2><p>Periksa koneksi, lalu coba lagi.</p><button class="btn" id="retry">Muat ulang</button></div>';
  el('retry').onclick=()=>location.reload();
 });

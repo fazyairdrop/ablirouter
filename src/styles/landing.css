@@ -9,10 +9,6 @@
 .pitch .btn.alt{background:transparent;font-weight:500}
 .pitch .btn.alt:hover{background:var(--sub)}
 .pitch .btn svg{width:19px;height:19px}
-.pitch .rate{margin-top:17px;font-size:14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;color:var(--dim)}
-.pitch .rate b{color:var(--ink);font-weight:500}
-.pitch .rate span{font:12px var(--mono);border-left:1px solid var(--heavy);padding-left:12px}
-.lead .print{width:103%;max-width:none;margin-left:-1%}
 .brands{border-block:1px solid var(--line)}
 .brands nav{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:clamp(21px,2.35vw,36px) 0}
 .brands a{display:flex;align-items:center;justify-content:center;gap:11px;font-size:clamp(20px,1.9vw,27px);font-weight:600;letter-spacing:-.055em;line-height:1.2}
@@ -26,7 +22,7 @@
 .sections :is(#integrasi,#contoh){scroll-margin-top:70px}
 .sections :is(#integrasi,#contoh):focus{outline:none}
 .sections .bench,.sections .faq{grid-template-columns:minmax(0,34fr) minmax(0,59fr);gap:7%}
-.bench-heading h2 em{display:block;margin-top:6px;font-size:1.16em}
+.bench-heading h2 em{display:block;margin-top:6px}
 .bench-note{margin:18px 0 24px;font-size:clamp(16px,1.32vw,19px);line-height:1.6}
 .bench-status{display:block;margin-top:24px;font:12px var(--mono)}
 .bench table{width:100%;border-collapse:collapse;line-height:1.3;font-size:15px}
@@ -78,9 +74,6 @@
  .pitch{text-align:center}
  .pitch h1{font-size:clamp(49px,12.8vw,78px)}
  .pitch p{margin:14px auto 22px;max-width:420px;text-wrap:balance;font-size:16px}
- .pitch .row,.pitch .rate{justify-content:center}
- .pitch .rate{font-size:13px;margin-top:15px}
- .lead .print{width:min(96%,415px);margin:auto}
  .sections>section:not(#pricing){padding:42px 0}
  .brands nav{padding:16px 0}
  .brands a{font-size:14px;gap:6px}
@@ -112,13 +105,61 @@
  .bench [data-metric]{font-size:11px;gap:2px}
  .bench-status{display:block;margin:15px 0 0}
 }
-/* A more restrained landing, keeping the site's own visual identity. */
-.lead { gap:clamp(28px,5vw,72px); padding-block:clamp(60px,8vw,104px); }
-.pitch h1 { font-family:var(--sans); font-size:clamp(46px,6vw,76px); font-weight:650; line-height:1.03; letter-spacing:-.045em; }
-.pitch h1 em { font-family:var(--sans); font-size:1em; font-style:normal; font-weight:650; line-height:inherit; color:var(--accent); }
-.pitch p { max-width:35ch; line-height:1.6; }
-.pitch .btn { border-radius:999px; padding-inline:22px; }
-.lead .print { width:100%; margin:0; border:1px solid var(--line); border-radius:18px; }
-.pitch h1, .pitch h1 em { font-family:inherit; }
-.lead { grid-template-columns:minmax(0,45fr) minmax(0,55fr); }
-@media (max-width:760px) { .lead { grid-template-columns:minmax(0,1fr); gap:24px; padding-block:48px 32px; } .lead .print { width:min(100%,415px); margin:auto; } .pitch h1 { font-size:clamp(42px,10vw,64px); } }
+/* Hero: type-led, with a fact strip built from live config instead of an illustration. */
+.lead{display:block;padding-block:clamp(56px,9vw,136px) clamp(40px,5vw,72px)}
+.pitch{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px 56px;text-align:left}
+.pitch h1{grid-column:1/-1;font-size:clamp(54px,10.4vw,168px);font-weight:600;line-height:.9;letter-spacing:-.062em;max-width:11ch}
+.landing .pitch h1 em{display:inline;margin:0;font:inherit;letter-spacing:inherit;color:var(--accent)}
+.pitch p{margin:0;max-width:34ch;font-size:clamp(18px,1.6vw,23px);line-height:1.5;color:var(--dim);text-wrap:pretty}
+.pitch .row{justify-content:flex-end;flex-wrap:nowrap}
+.pitch .btn{border-radius:var(--radius);min-height:52px;padding:14px 22px;font-size:16px}
+.pitch .btn:not(.alt):hover{background:var(--accent)}
+.pitch .btn.alt{background:transparent}
+.lead-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(44px,6vw,88px) 0 0;border-top:2px solid var(--ink)}
+.lead-facts>div{display:grid;gap:8px;align-content:start;padding:18px 20px 0 0;min-width:0}
+.lead-facts>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.lead-facts dt{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.lead-facts dd{margin:0;font-size:clamp(19px,1.7vw,25px);font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.lead-facts dd a{border-bottom:2px solid var(--accent)}
+.lead-facts dd a:hover{color:var(--link)}
+.lead-facts small{display:block;margin-top:6px;font-size:14px;font-weight:400;letter-spacing:0}
+/* Model families: a ruled index rather than a logo cloud. */
+.brands{background:var(--panel)}
+.brands nav{padding:0}
+.brands a{min-height:96px;font-size:clamp(17px,1.6vw,22px);letter-spacing:-.03em}
+.brands a:hover{background:var(--sub);color:var(--ink);text-decoration:none}
+/* Sections alternate split layouts with one full-bleed inverse band. */
+.sections>section:not(#pricing){padding:clamp(64px,8vw,120px) 0}
+.sections h2{font-size:clamp(36px,4.6vw,68px);letter-spacing:-.052em;line-height:1.02}
+.sections>section.inverse{border-bottom:0;box-shadow:0 0 0 100vmax var(--base);clip-path:inset(0 -100vmax)}
+.sections>section.inverse+section{border-top:0}
+.bench-note{font-size:18px}
+.bench table{font-size:16px}
+.bench thead th,.bench thead button{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.bench thead th{border-bottom:2px solid var(--ink)}
+.bench :is(th,td){padding-block:16px}
+.bench td{font-size:16px}
+.bench tbody strong{font-size:17px}
+.bench tbody small{font-size:13px}
+.bench [aria-sort] button span{background:var(--accent);color:var(--on-accent)}
+.bench-variant{font-size:12px}
+.faq .answers summary{font-size:19px}
+@media(max-width:760px){
+ .pitch{grid-template-columns:minmax(0,1fr);gap:20px}
+ .pitch h1{font-size:clamp(46px,14vw,80px)}
+ .pitch p{font-size:18px}
+ .pitch .row{justify-content:flex-start;flex-wrap:wrap}
+ .pitch .btn{flex:1 1 150px}
+ .lead-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lead-facts>div:nth-child(odd){padding-left:0;border-left:0}
+ .lead-facts>div:nth-child(n+3){margin-top:18px;border-top:1px solid var(--line)}
+ .brands a{min-height:80px}
+}
+@media(max-width:560px){
+ .brands a{font-size:14px;min-height:76px}
+ .bench td{font-size:14px}
+ .bench tbody strong{font-size:15px}
+ .bench tbody small{font-size:12px}
+ .bench thead th,.bench thead button{font-size:11px;letter-spacing:.04em}
+ .faq .answers summary{font-size:17px}
+}

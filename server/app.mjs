@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {accounts,emailAddress,passwordHash} from './account.mjs';
 import {env,origin,port,sandbox,one,all,run,issue,auth,hash,random,equal,check,spendable} from './store.mjs';
 import {models,complete,performanceStats} from './ai.mjs';
-import {supplierMetrics} from './nbgate.mjs';
+import {supplierMetrics,supplierPricing,pricingInterval} from './nbgate.mjs';
 import {webhook,createOrder,qr,checkout} from './payment.mjs';
 import {bot,receive} from './telegram.mjs';
 const limits=new Map();
@@ -115,7 +115,8 @@ async function handle(req,res){
   users:one('SELECT count(*) AS users,sum(balance) AS balance FROM users'),
   sales:one("SELECT count(*) AS count,sum(price) AS gross FROM orders WHERE status='paid'"),
   costs:all('SELECT supplier,model,sum(input) AS input,sum(output) AS output FROM usage GROUP BY supplier,model'),
-  pending:all("SELECT id,total,created FROM orders WHERE status='pending' ORDER BY created DESC LIMIT 30")});
+  pending:all("SELECT id,total,created FROM orders WHERE status='pending' ORDER BY created DESC LIMIT 30"),
+  supplierPricing:supplierPricing.report()});
  if(post&&path==='/api/key'){
   limit('key:'+id,10);
   if(b.remove){run("DELETE FROM credentials WHERE uid=? AND kind='api' AND label=?",id,b.remove);return send({})}
@@ -147,5 +148,9 @@ export const server=createServer((req,res)=>{
   res.end(JSON.stringify({error:{message:e.status?e.message:'Layanan sedang bermasalah. Coba lagi.'}}));
  });
 });
-if(env.NODE_ENV!=='test')server.listen(port,'127.0.0.1',()=>console.log('Abliroute · '+origin));
+if(env.NODE_ENV!=='test'){
+ server.listen(port,'127.0.0.1',()=>console.log('Abliroute · '+origin));
+ void supplierPricing.sync();
+ setInterval(()=>void supplierPricing.sync(),pricingInterval).unref();
+}
 

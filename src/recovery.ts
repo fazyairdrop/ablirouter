@@ -1,13 +1,16 @@
-import {main,request,type Config} from './common';
+import {main,request,logo,type Config} from './common';
+import {families} from './data/catalog';
 import {icon} from './ui';
 
+// Brand panel shared by sign-in and recovery; lists the real model families.
+export const entryNote=`<aside class="entry-note inverse" aria-label="Tentang Abliroute"><span class="kicker">Abliroute</span><p>Satu saldo untuk semua model.</p><ul>${families.map(f=>`<li>${logo(f)}${f.name}</li>`).join('')}</ul></aside>`;
 export async function recovery(action:'verify'|'reset'){
  const [,token='']=location.hash.split('/');
  const verify=action==='verify';
  const heading=verify?'Verifikasi email':token?'Kata sandi baru':'Lupa kata sandi?';
  if(token)history.replaceState(null,'','login.html#'+action);
  document.title=heading+' · Abliroute';
- main.innerHTML=`<div class="entry-art"><img class="print" src="/assets/dish.jpg" alt="" width="1254" height="1254"></div>
+ main.innerHTML=`${entryNote}
   <form class="account-form"><h1>${heading}</h1><p role="status">Memeriksa layanan…</p></form>`;
  const form=main.querySelector('form')!;
  const link=verify?'dashboard.html#usage':'login.html';
@@ -25,8 +28,8 @@ export async function recovery(action:'verify'|'reset'){
  const submitText=token?(verify?'Verifikasi email':'Simpan kata sandi'):'Kirim tautan';
  form.innerHTML=`<h1>${heading}</h1><p>${description}</p>
   ${verify?'':token?
-   '<label for="new-pass">Kata sandi baru</label><input id="new-pass" type="password" name="password" minlength="10" maxlength="128" autocomplete="new-password" required><p class="note">Semua sesi, API key, dan hubungan Telegram akun ini akan dicabut. Saldo dan riwayat tetap tersimpan.</p>':
-   '<label for="recovery-email">Email</label><input type="email" id="recovery-email" name="email" placeholder="nama@email.com" autocomplete="email" required>'}
+   '<label for="new-pass">Kata sandi baru</label><input id="new-pass" type="password" name="password" minlength="10" maxlength="128" autocomplete="new-password" required aria-describedby="entry-error"><p class="note">Semua sesi, API key, dan hubungan Telegram akun ini akan dicabut. Saldo dan riwayat tetap tersimpan.</p>':
+   '<label for="recovery-email">Email</label><input type="email" id="recovery-email" name="email" placeholder="nama@email.com" autocomplete="email" required aria-describedby="entry-error">'}
   <p role="alert" id="entry-error" hidden></p>
   <button id="submit">${submitText} ${icon('arrow')}</button>
   <div class="again">${back}${token?'<a href="login.html#'+action+'" id="again">Minta tautan baru</a>':''}</div>`;
@@ -46,6 +49,7 @@ export async function recovery(action:'verify'|'reset'){
   }catch(err){
    error.textContent=err instanceof Error&&!(err instanceof TypeError)?err.message:'Koneksi terganggu. Coba lagi.';
    error.hidden=false;submit.disabled=false;
+   (form.querySelector('input')??submit).focus();
   }
  };
 }

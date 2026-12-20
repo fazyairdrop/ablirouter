@@ -4,7 +4,6 @@
 .info-view [aria-current]{font-weight:600;color:var(--ink);box-shadow:0 2px var(--accent)}
 .info-grid{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,51fr);gap:10%;padding-block:clamp(28px,5vw,70px)}
 .info-lead h1{font-size:clamp(42px,4.9vw,70px);letter-spacing:-.06em;line-height:1.05}
-.public .info-lead h1 em{display:block;font:italic 450 1.08em Newsreader,Georgia,serif;letter-spacing:-.045em;margin-top:6px}
 .info-view p{line-height:1.7;margin:12px 0 20px;font-size:16px}
 .info-lead img{margin:36px auto 0}
 .info-list section{padding:26px 0;border-bottom:1px solid var(--line)}
@@ -22,3 +21,12 @@
  .public .info-lead h1 em{display:inline}
  .info-view nav{font-size:13px}
 }
+/* Information pages: larger tabs and headings without ornament. */
+.info-view nav{font-size:15px}
+.info-view nav a{display:flex;align-items:flex-end;min-height:44px;padding-bottom:12px}
+.info-view [aria-current]{box-shadow:0 2px var(--ink)}
+.info-lead h1{font-size:clamp(44px,6vw,88px)}
+.public .info-lead h1 em{display:block;margin:0;font:inherit;letter-spacing:inherit}
+.info-view p{font-size:17px}
+.info-list h2,.contact-steps h2{font-size:clamp(24px,2.4vw,32px)}
+@media(max-width:760px){.info-view nav{font-size:14px;overflow-x:auto}.public .info-lead h1 em{display:inline}}

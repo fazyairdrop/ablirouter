@@ -217,7 +217,7 @@
 .console #url:not(:empty){padding-top:16px;color:var(--dim);font-size:13px}
 .console .connector p{max-width:45ch;font-size:14px}
 .console .logs{background:var(--panel);border:1px solid var(--line);border-radius:6px;scrollbar-width:thin}
-.console .logs th{font-size:13px;background:var(--sub)}
+.console .logs th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--sub)}
 .console .logs td,.console .logs th{padding:15px}
 .console .logs tbody tr:last-child td{border-bottom:0}
 .console .view-admin .logs :is(td,th):nth-child(3){text-align:right}

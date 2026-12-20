@@ -72,7 +72,7 @@
 #pricing .rates-title p{max-width:250px}
 #pricing .rates>div.rate-line{display:none}
 #pricing button.rate-line{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;min-height:150px;margin:0;padding:20px;border:1px solid var(--line);border-radius:0;background:var(--panel);color:inherit;text-align:left}
-#pricing button.rate-line+button.rate-line{border-left:0}
+#pricing button.rate-line+button.rate-line{border-left:1px solid var(--line)}
 #pricing button.rate-line span:first-child{font-size:21px;line-height:1.1}
 #pricing button.rate-line i{display:none}
 #pricing button.rate-line span:nth-child(2){font-size:13px;color:var(--dim)}
@@ -80,6 +80,9 @@
 #pricing button.rate-line b{margin-top:auto;font-size:16px}
 #pricing button.rate-line b::before{content:"TOTAL";display:block;margin-bottom:4px;font:600 10px var(--mono);letter-spacing:.08em;opacity:.7}
 #pricing button.rate-line[aria-pressed=true]{background:#e4d38f;border-color:#e4d38f;color:#202c31}
+/* Separate rounded cards read as distinct choices and keep their shape in the two-column layout. */
+#pricing .rates{column-gap:10px;row-gap:10px}
+#pricing .rates>button.rate-line{border-radius:12px}
 #pricing button.rate-line[aria-pressed=true] span:nth-child(2){color:#46504d}
 #pricing button.rate-line[aria-pressed=true] i{display:none}
 @container (max-width:600px){#pricing .purchase{display:flex;flex-direction:column;padding:24px;gap:0}#pricing .summary-title{display:block}#pricing .summary-title h3{margin-top:6px}#pricing .adjust{width:100%;margin:12px 0 24px}#pricing .estimate{border:0;border-top:1px solid #516066;padding:24px 0 0}#pricing .purchase button[type=submit]{width:100%;margin:18px 0 0}#pricing .checkout-note{margin-top:20px}#pricing .rates{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:28px}#pricing .rates-title{display:block}#pricing .rates-title p{margin-top:8px}#pricing button.rate-line{min-height:140px;padding:16px}#pricing button.rate-line:nth-of-type(3){border-left:1px solid var(--line)}}

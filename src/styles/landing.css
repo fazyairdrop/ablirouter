@@ -120,5 +120,7 @@
 .pitch .btn { border-radius:999px; padding-inline:22px; }
 .lead .print { width:100%; margin:0; border:1px solid var(--line); border-radius:18px; }
 .pitch h1 { font-family:inherit; }
+/* Data table headers share the catalog's mono kicker. */
+.bench thead th, .bench thead button { font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase; }
 .lead { grid-template-columns:minmax(0,45fr) minmax(0,55fr); }
 @media (max-width:760px) { .lead { grid-template-columns:minmax(0,1fr); gap:24px; padding-block:48px 32px; } .lead .print { width:min(100%,415px); margin:auto; } .pitch h1 { font-size:clamp(42px,10vw,64px); } }

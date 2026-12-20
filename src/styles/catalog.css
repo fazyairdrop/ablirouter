@@ -56,7 +56,7 @@
 .model-table thead th:nth-child(4),.model-table thead th:nth-child(5){width:12%;min-width:88px}
 .model-table thead th:last-child{width:106px;padding-right:12px}
 .model-table thead{border-block:1px solid var(--line);color:var(--dim);background:var(--sub)}
-.model-table thead th,.model-table thead button{font-size:13px;font-weight:500}
+.model-table thead th,.model-table thead button{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .model-table thead button{padding:10px 0;gap:5px}
 .model-table thead th[aria-sort]:not([aria-sort=none]) button{color:var(--ink);box-shadow:inset 0 -2px var(--accent);border-radius:0}
 .model-table tbody tr{cursor:pointer;border-bottom:1px solid var(--line)}

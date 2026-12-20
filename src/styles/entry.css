@@ -39,7 +39,7 @@
 .entry-art img {border-radius:20px; display:block}
 .account-form {width:min(100%,440px); padding:clamp(24px,3vw,36px); background:var(--panel); border:1px solid var(--line); border-radius:20px; box-shadow:0 18px 50px rgba(0,0,0,.08)}
 .account-form h1 {font-size:clamp(36px,4vw,48px); line-height:1.05; letter-spacing:-.04em}
-.account-form h1 em {font:inherit; color:var(--link)}
+.account-form h1 em {color:var(--link)}
 .account-form input:not([type=checkbox]) {background:var(--base); border-color:var(--line); border-radius:10px; min-height:48px}
 .account-form #submit {background:var(--accent); color:#1b2325; border:0; border-radius:10px; min-height:50px}
 @media (max-width:740px) {.account-form {padding:24px} .entry-art img {border-radius:12px}}

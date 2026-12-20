@@ -89,7 +89,7 @@
  .provider-report td:last-child{font-size:13px}
 }
 /* Status: a quieter, data-first surface. */
-.service-title h1 em{font:inherit;letter-spacing:inherit;color:var(--link)}
+.service-title h1 em{color:var(--link)}
 .service-columns{gap:20px}
 .service-columns>section{box-sizing:border-box;min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:24px}
 .service-columns h2{font-size:clamp(21px,2vw,26px);letter-spacing:-.035em}

@@ -107,7 +107,9 @@ body>header{z-index:9;background:var(--base)}
 body:has(.public)>header, body:has(.auth-page)>header { background:color-mix(in srgb,var(--base) 92%,transparent); backdrop-filter:blur(16px); }
 .bar nav a { font-size:14px; letter-spacing:0; }
 .bar .btn { border-radius:999px; padding-inline:18px; }
-.landing h1 em, .landing h2 em, .auth-page h1 em { font:inherit; letter-spacing:inherit; color:var(--accent); }
+/* Editorial accent: one serif italic phrase per heading, as on the information pages. */
+:is(.public,.auth-page) :is(h1,h2) em { font:italic 450 1.06em/1 Newsreader,Georgia,serif; letter-spacing:-.035em; color:var(--link); }
+:is(.public,.auth-page) :is(h1,h2) { text-wrap:balance; }
 .public .inner { padding-block:clamp(48px,6vw,80px); }
 .site-foot { background:#101923; }
 /* Search and answers use the same quiet surfaces. */
